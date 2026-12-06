@@ -229,3 +229,55 @@ func TestResetRecordsTheOriginalAgain(t *testing.T) {
 	g.Expect(err).NotTo(HaveOccurred())
 	g.Expect(res.Refreshed).To(Equal([]string{"a1"}), "a reset file is untouched again")
 }
+
+func writeGoMod(g *WithT, root, text string) {
+	g.Expect(os.WriteFile(filepath.Join(root, "go.mod"), []byte(text), 0o644)).To(Succeed())
+}
+
+func TestUpdateFixesTheModulePathOfAnOldFolder(t *testing.T) {
+	g := NewWithT(t)
+	root := filepath.Join(t.TempDir(), "ws")
+	g.Expect(workspace.Init(release("a1"), root)).To(Succeed())
+	old := "module golings-exercises\r\n\r\ngo 1.26\r\n\r\nrequire (\r\n\tgithub.com/cleonte/golings v1.2.0\r\n\texample.com/other v1.0.0\r\n)\r\n"
+	writeGoMod(g, root, old)
+
+	res, err := workspace.Update(release("a1"), root, false)
+
+	g.Expect(err).NotTo(HaveOccurred())
+	g.Expect(res.Module).To(Equal("golings-exercises"))
+	g.Expect(read(g, root, "go.mod")).To(Equal("module github.com/cleonte/golings\r\n\r\ngo 1.26\r\n\r\nrequire (\r\n\texample.com/other v1.0.0\r\n)\r\n"),
+		"the module line is the one the exercises need, a require of itself is gone and the rest stays")
+	g.Expect(read(g, root, "go.mod.bak")).To(Equal(old))
+
+	again, err := workspace.Update(release("a1"), root, false)
+	g.Expect(err).NotTo(HaveOccurred())
+	g.Expect(again.Module).To(BeEmpty(), "a second update has nothing to fix")
+}
+
+func TestUpdateDryRunLeavesTheModulePathAlone(t *testing.T) {
+	g := NewWithT(t)
+	root := filepath.Join(t.TempDir(), "ws")
+	g.Expect(workspace.Init(release("a1"), root)).To(Succeed())
+	writeGoMod(g, root, "module golings-exercises\n\ngo 1.26\n")
+
+	res, err := workspace.Update(release("a1"), root, true)
+
+	g.Expect(err).NotTo(HaveOccurred())
+	g.Expect(res.Module).To(Equal("golings-exercises"))
+	g.Expect(read(g, root, "go.mod")).To(Equal("module golings-exercises\n\ngo 1.26\n"))
+	_, err = os.Stat(filepath.Join(root, "go.mod.bak"))
+	g.Expect(err).To(HaveOccurred())
+}
+
+func TestUpdateLeavesAnyOtherModulePathAlone(t *testing.T) {
+	g := NewWithT(t)
+	root := filepath.Join(t.TempDir(), "ws")
+	g.Expect(workspace.Init(release("a1"), root)).To(Succeed())
+	writeGoMod(g, root, "module example.com/mine\n\ngo 1.26\n")
+
+	res, err := workspace.Update(release("a1"), root, false)
+
+	g.Expect(err).NotTo(HaveOccurred())
+	g.Expect(res.Module).To(BeEmpty())
+	g.Expect(read(g, root, "go.mod")).To(Equal("module example.com/mine\n\ngo 1.26\n"))
+}

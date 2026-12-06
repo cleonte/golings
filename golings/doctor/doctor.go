@@ -151,7 +151,7 @@ func moduleCheck(env Env) (Check, bool) {
 				c.Status, c.Detail = OK, "go.mod says "+path
 			} else {
 				c.Status = Warn
-				c.Detail = fmt.Sprintf("go.mod says %q; exercises with several packages need %q: change the first line of go.mod to `module %s`", path, ExercisesModule, ExercisesModule)
+				c.Detail = fmt.Sprintf("go.mod says %q; exercises with several packages need %q: run `golings update`, or change the first line of go.mod to `module %s`", path, ExercisesModule, ExercisesModule)
 			}
 			return c, true
 		}

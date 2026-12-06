@@ -5,7 +5,9 @@ import (
 	"os"
 	"path"
 	"path/filepath"
+	"strings"
 
+	"github.com/cleonte/golings/golings/doctor"
 	"github.com/cleonte/golings/golings/exercises"
 	lw "github.com/cleonte/lingscore/workspace"
 )
@@ -19,6 +21,9 @@ type UpdateResult struct {
 	// Refreshed are exercises whose file was replaced by a newer version because
 	// the learner had not touched the old one.
 	Refreshed []string
+	// Module is the module path go.mod had before update changed it to the one
+	// the exercises with several packages need ("" when go.mod was right).
+	Module string
 	// Newer are exercises whose file has a newer version that was NOT applied,
 	// because the learner has changed the old one: `reset` brings it, and loses
 	// their work.
@@ -76,6 +81,9 @@ func Update(src fs.FS, root string, dryRun bool) (UpdateResult, error) {
 	var res UpdateResult
 	embedded, embeddedText, mine, mineText, err := readInfo(src, root)
 	if err != nil {
+		return res, err
+	}
+	if res.Module, err = fixModulePath(root, dryRun); err != nil {
 		return res, err
 	}
 	have := map[string]bool{}
@@ -184,6 +192,58 @@ func Update(src fs.FS, root string, dryRun bool) (UpdateResult, error) {
 		}
 	}
 	return res, nil
+}
+
+// legacyModule is the module path golings 1.4 and older wrote in go.mod.
+const legacyModule = "golings-exercises"
+
+// fixModulePath changes the module line of go.mod from the one old versions
+// wrote to the one the exercises with several packages import their own
+// packages by (and drops a require of that module, which a go command run with
+// the old line may have added: a module cannot require itself). It leaves a
+// go.mod that says anything else alone, and returns the old path when it
+// changed (or, with dryRun, would change) it. go.mod is kept as go.mod.bak.
+func fixModulePath(root string, dryRun bool) (string, error) {
+	file := filepath.Join(root, "go.mod")
+	data, err := os.ReadFile(file)
+	if err != nil {
+		return "", nil // no go.mod: nothing to fix
+	}
+	var out []string
+	found, inRequire := false, false
+	for _, line := range strings.SplitAfter(string(data), "\n") {
+		t := strings.TrimSpace(line)
+		switch {
+		case !found && strings.HasPrefix(t, "module "):
+			if strings.TrimSpace(strings.TrimPrefix(t, "module ")) != legacyModule {
+				return "", nil
+			}
+			found = true
+			out = append(out, "module "+doctor.ExercisesModule+line[len(strings.TrimRight(line, "\r\n")):])
+			continue
+		case t == "require (":
+			inRequire = true
+		case inRequire && t == ")":
+			inRequire = false
+		case strings.HasPrefix(t, "require "+doctor.ExercisesModule+" "),
+			inRequire && strings.HasPrefix(t, doctor.ExercisesModule+" "):
+			continue
+		}
+		out = append(out, line)
+	}
+	if !found {
+		return "", nil
+	}
+	if dryRun {
+		return legacyModule, nil
+	}
+	if err := os.WriteFile(file+".bak", data, 0o644); err != nil {
+		return "", err
+	}
+	if err := os.WriteFile(file, []byte(strings.Join(out, "")), 0o644); err != nil {
+		return "", err
+	}
+	return legacyModule, nil
 }
 
 // copyExercise writes the folder of one exercise into the workspace, with the
