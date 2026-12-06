@@ -18,4 +18,7 @@ func main() {
 	origin := new(Point)
 	origin.X = 3
 	fmt.Println("origin:", *origin)
+	if *count != 1 {
+		panic(fmt.Sprintf("count is %d, want 1", *count))
+	}
 }

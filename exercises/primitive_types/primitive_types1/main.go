@@ -17,4 +17,7 @@ func main() {
 	if !storeIsOpen {
 		fmt.Println("Oh no, let's buy some clothes online!")
 	}
+	if storeIsOpen {
+		panic("the store is closed now: storeIsOpen has to be false")
+	}
 }

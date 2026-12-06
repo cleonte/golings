@@ -20,5 +20,9 @@ func newCounter() func() int {
 func main() {
 	next := newCounter()
 
-	fmt.Println(next(), next(), next())
+	first, second, third := next(), next(), next()
+	fmt.Println(first, second, third)
+	if first != 1 || second != 2 || third != 3 {
+		panic("the counter has to give 1, 2 and 3")
+	}
 }

@@ -12,5 +12,9 @@ func main() {
 	m["John"] = 30
 	m["Ana"] = 21
 
-	fmt.Printf("John is %d and Ana is %d", m["John"], m["Ana"])
+	john, ana := m["John"], m["Ana"]
+	fmt.Printf("John is %d and Ana is %d", john, ana)
+	if john != 30 || ana != 21 {
+		panic("John is 30 and Ana is 21")
+	}
 }
