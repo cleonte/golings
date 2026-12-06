@@ -520,11 +520,13 @@ mode = "compile"
 nudge = """The compiler says Person has no method FullName."""
 stronger = """Write a function with a Person receiver between func and the name, and return the first and the last name with a space between them."""
 hint = """
-Add a function to a struct by defining it as follows:
+A method is a function with a receiver, written between func and the name:
 
-func (s *StructHere) doSomething() {
-
+func (s StructHere) DoSomething() string {
+	return "..."
 }
+
+Remember the return type: FullName has to give back a string.
 """
 
 [[exercises]]
