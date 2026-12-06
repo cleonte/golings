@@ -7,6 +7,7 @@ import (
 	"strings"
 
 	"github.com/cleonte/golings"
+	"github.com/cleonte/golings/golings/doctor"
 	"github.com/cleonte/golings/golings/workspace"
 	"github.com/fatih/color"
 	"github.com/spf13/cobra"
@@ -24,7 +25,9 @@ by an older version, does not know about them. update adds them to the folder an
 info.toml, each one where it belongs in the order of the course.
 
 It never writes over a file you have changed, because that may be your work. A
-single-file exercise you have not touched is replaced by its newer version. It
+single-file exercise you have not touched is replaced by its newer version. A
+go.mod from golings 1.4 or older says "golings-exercises": update changes the
+module line to the one the exercises with several packages need. It
 keeps a copy of info.toml as info.toml.bak. The README of a topic is replaced by
 its newer text. To get the newer version of an exercise you changed, use
 'golings reset <name>', which loses your changes to it.
@@ -48,9 +51,19 @@ Use --dry-run to see what it would do.`,
 }
 
 func printUpdate(res workspace.UpdateResult, dryRun bool) {
-	if len(res.Added) == 0 && res.Readmes == 0 && len(res.Refreshed) == 0 && len(res.Newer) == 0 {
+	if len(res.Added) == 0 && res.Readmes == 0 && len(res.Refreshed) == 0 && len(res.Newer) == 0 && res.Module == "" {
 		color.Green("Your exercises are up to date with this version of golings.")
 		return
+	}
+	if res.Module != "" {
+		verb := "Changed"
+		if dryRun {
+			verb = "Would change"
+		}
+		_, _ = fmt.Fprintf(color.Output, "%s the module line of go.mod from %q to %q, which the exercises with several packages need.\n", verb, res.Module, doctor.ExercisesModule)
+		if !dryRun {
+			color.White("Your earlier go.mod is go.mod.bak.")
+		}
 	}
 	if len(res.Added) > 0 {
 		verb := "Added"

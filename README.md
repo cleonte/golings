@@ -150,7 +150,7 @@ A newer version of golings can bring new exercises, and the folder you made with
 golings update
 ```
 
-It puts each new exercise where it belongs in the course and never writes over an exercise you already have (`--dry-run` shows what it would do; your old `info.toml` is kept as `info.toml.bak`).
+It puts each new exercise where it belongs in the course and never writes over an exercise you already have (`--dry-run` shows what it would do; your old `info.toml` is kept as `info.toml.bak`). A folder made by golings 1.4 or older has `module golings-exercises` in `go.mod`; `update` changes it to `github.com/cleonte/golings`, which the exercises with several packages need (the old file is kept as `go.mod.bak`).
 
 Once an exercise is done you can compare your answer with the solution. While it is still pending the solution stays hidden, unless you ask for it:
 

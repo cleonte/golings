@@ -8,6 +8,10 @@ This is a fork of [mauricioabreu/golings](https://github.com/mauricioabreu/golin
 
 ## [Unreleased]
 
+### Fixed
+
+- `golings update` changes the module line of `go.mod` from `golings-exercises` (what golings 1.4 and older wrote) to `github.com/cleonte/golings`, and drops a `require` of that module, so the exercises with several packages (`layout`, `packages`, and others) use the packages of your folder and not a copy of golings from the network. It keeps the old file as `go.mod.bak`, and `--dry-run` shows what it would do. `golings doctor` now points to `golings update` for it.
+
 ## [1.10.1] - 2026-12-06
 
 ### Fixed
