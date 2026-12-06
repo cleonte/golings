@@ -8,6 +8,18 @@ This is a fork of [mauricioabreu/golings](https://github.com/mauricioabreu/golin
 
 ## [Unreleased]
 
+## [1.10.1] - 2026-12-06
+
+### Fixed
+
+- `structs2` now only compiles when the struct is embedded: a named field (`phone Phone`) used to pass, because the exercise only printed `person.phone`. `main` reads the phone as `person.phone` and as `person.ContactDetails.phone`, and a `// TODO:` says to set it.
+- `structs3` checks the full name: any `FullName` that compiled used to pass, even one returning an empty string. Its full hint now shows a value receiver and the `string` result, like the solution.
+- Fifteen more `compile` exercises check what they print and panic with the right value when it is wrong, not only when the program does not compile (`primitive_types1`, `arrays1`, `slices2`, `slices3`, `maps1`, `builtins1`, `slices_package3`, `structs1`, `types5`, `pointers5`, `methods5`, `interfaces1`, `closures1`, `time1` and `capstone1`).
+
+### Changed
+
+- Checking every exercise (`c` in the full-screen `watch`) now comes from the shared [lingscore](https://github.com/cleonte/lingscore) module (v0.7.0).
+
 ## [1.10.0] - 2026-11-28
 
 ### Added
@@ -146,7 +158,10 @@ This is a fork of [mauricioabreu/golings](https://github.com/mauricioabreu/golin
 
 The development releases of this fork, on the way to 1.0.0: everything listed above, added a piece at a time. (Versions 0.1.0 to 0.8.0 are upstream's releases.)
 
-[Unreleased]: https://github.com/cleonte/golings/compare/v1.8.0...HEAD
+[Unreleased]: https://github.com/cleonte/golings/compare/v1.10.1...HEAD
+[1.10.1]: https://github.com/cleonte/golings/compare/v1.10.0...v1.10.1
+[1.10.0]: https://github.com/cleonte/golings/compare/v1.9.0...v1.10.0
+[1.9.0]: https://github.com/cleonte/golings/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/cleonte/golings/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/cleonte/golings/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/cleonte/golings/compare/v1.5.0...v1.6.0
