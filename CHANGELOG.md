@@ -8,9 +8,12 @@ This is a fork of [mauricioabreu/golings](https://github.com/mauricioabreu/golin
 
 ## [Unreleased]
 
+## [1.10.2] - 2026-12-06
+
 ### Fixed
 
 - `golings update` changes the module line of `go.mod` from `golings-exercises` (what golings 1.4 and older wrote) to `github.com/cleonte/golings`, and drops a `require` of that module, so the exercises with several packages (`layout`, `packages`, and others) use the packages of your folder and not a copy of golings from the network. It keeps the old file as `go.mod.bak`, and `--dry-run` shows what it would do. `golings doctor` now points to `golings update` for it.
+- `layout2` checks that `tools.Describe()` uses `lib.Token()`: a `Describe` that compiled without using `lib` used to pass.
 
 ## [1.10.1] - 2026-12-06
 
@@ -162,7 +165,8 @@ This is a fork of [mauricioabreu/golings](https://github.com/mauricioabreu/golin
 
 The development releases of this fork, on the way to 1.0.0: everything listed above, added a piece at a time. (Versions 0.1.0 to 0.8.0 are upstream's releases.)
 
-[Unreleased]: https://github.com/cleonte/golings/compare/v1.10.1...HEAD
+[Unreleased]: https://github.com/cleonte/golings/compare/v1.10.2...HEAD
+[1.10.2]: https://github.com/cleonte/golings/compare/v1.10.1...v1.10.2
 [1.10.1]: https://github.com/cleonte/golings/compare/v1.10.0...v1.10.1
 [1.10.0]: https://github.com/cleonte/golings/compare/v1.9.0...v1.10.0
 [1.9.0]: https://github.com/cleonte/golings/compare/v1.8.0...v1.9.0
