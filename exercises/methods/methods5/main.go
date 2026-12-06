@@ -28,4 +28,7 @@ func main() {
 	i.Increment()
 
 	fmt.Println("count:", c.count)
+	if c.count != 1 {
+		panic(fmt.Sprintf("count is %d, want 1: Increment has to change c itself", c.count))
+	}
 }

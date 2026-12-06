@@ -32,4 +32,7 @@ func printArea(s Shape) {
 func main() {
 	printArea(Square{Side: 2})
 	printArea(Triangle{Base: 3, Height: 4})
+	if got := (Triangle{Base: 3, Height: 4}).Area(); got != 6 {
+		panic(fmt.Sprintf("the area of the triangle is %.1f, want 6.0", got))
+	}
 }

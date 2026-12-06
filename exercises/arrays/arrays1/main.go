@@ -14,6 +14,10 @@ func main() {
 	colors[2] = "blue"
 
 	// TODO: Print the first and the last color: pick them from the array by index.
-	fmt.Printf("First color is %s\n", colors[])
-	fmt.Printf("Last color is %s\n", colors[])
+	first, last := colors[], colors[]
+	fmt.Printf("First color is %s\n", first)
+	fmt.Printf("Last color is %s\n", last)
+	if first != "red" || last != "blue" {
+		panic("the first color is red and the last one is blue")
+	}
 }

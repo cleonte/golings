@@ -15,4 +15,7 @@ func main() {
 
 	fmt.Println("words:", c.Total())
 	fmt.Println("the:", c.Count("the"))
+	if c.Total() != 11 {
+		panic(fmt.Sprintf("Total is %d, want 11", c.Total()))
+	}
 }

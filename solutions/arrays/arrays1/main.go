@@ -12,6 +12,10 @@ func main() {
 	colors[1] = "green"
 	colors[2] = "blue"
 
-	fmt.Printf("First color is %s\n", colors[0])
-	fmt.Printf("Last color is %s\n", colors[2])
+	first, last := colors[0], colors[2]
+	fmt.Printf("First color is %s\n", first)
+	fmt.Printf("Last color is %s\n", last)
+	if first != "red" || last != "blue" {
+		panic("the first color is red and the last one is blue")
+	}
 }

@@ -16,5 +16,9 @@ func main() {
 	m["Ana"] = 21
 
 	// TODO: Look up the ages of John and Ana in the map.
-	fmt.Printf("John is %d and Ana is %d", m[], m[])
+	john, ana := m[], m[]
+	fmt.Printf("John is %d and Ana is %d", john, ana)
+	if john != 30 || ana != 21 {
+		panic("John is 30 and Ana is 21")
+	}
 }
