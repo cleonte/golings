@@ -8,6 +8,16 @@ This is a fork of [mauricioabreu/golings](https://github.com/mauricioabreu/golin
 
 ## [Unreleased]
 
+## [1.10.3] - 2026-12-24
+
+### Changed
+
+- Go dependencies updated, including Bubble Tea 2.4.1.
+
+### Security
+
+- Built with a current Go release, which fixes standard library vulnerabilities in the released binaries.
+
 ## [1.10.2] - 2026-12-06
 
 ### Fixed
@@ -165,7 +175,8 @@ This is a fork of [mauricioabreu/golings](https://github.com/mauricioabreu/golin
 
 The development releases of this fork, on the way to 1.0.0: everything listed above, added a piece at a time. (Versions 0.1.0 to 0.8.0 are upstream's releases.)
 
-[Unreleased]: https://github.com/cleonte/golings/compare/v1.10.2...HEAD
+[Unreleased]: https://github.com/cleonte/golings/compare/v1.10.3...HEAD
+[1.10.3]: https://github.com/cleonte/golings/compare/v1.10.2...v1.10.3
 [1.10.2]: https://github.com/cleonte/golings/compare/v1.10.1...v1.10.2
 [1.10.1]: https://github.com/cleonte/golings/compare/v1.10.0...v1.10.1
 [1.10.0]: https://github.com/cleonte/golings/compare/v1.9.0...v1.10.0
